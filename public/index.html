@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Contatos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <form action="/novocontato" method="post" class="form">
+        <h1>Adicionar Novo Contato</h1>
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+        <br>
+        <label for="telefone">Telefone:</label>
+        <input type="text" id="telefone" name="telefone" required>
+        <br>
+        <button type="submit">Adicionar Contato</button>
+    </form>
+    <h2>Lista de Contatos</h2>
+
+    <ul id="lista-contatos">
+        <li class="li">Carregando contatos</li>
+    </ul>
+
+    <script>
+        // 1. CRIAMOS A FUNÇÃO ASYNC (Para poder usar o await)
+        async function carregarContatos() {
+            try {
+                // O await agora funciona porque está dentro da função async
+                const resposta = await fetch('/contatos'); // Dica: não precisa de http://localhost:3000 se estiver no mesmo servidor
+                const contatos = await resposta.json();
+                
+                const lista = document.getElementById('lista-contatos');
+                lista.innerHTML = ''; // Limpa o "Carregando..."
+
+                contatos.forEach(contato => {
+                    const item = document.createElement('li');
+                    item.innerHTML = `<strong>${contato.nome}</strong> - ${contato.telefone}`;
+                    lista.appendChild(item);
+                });
+            } catch (erro) {
+                console.error("Erro ao carregar:", erro);
+            }
+        }
+
+        // 2. CHAMAMOS A FUNÇÃO IMEDIATAMENTE
+        carregarContatos();
+    </script>
+</body>
+</html>
